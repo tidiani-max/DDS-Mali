@@ -143,9 +143,17 @@
     </a>
     <br>
     <div class="wa-info" style="margin-top:12px;">
-      <span>📱</span>
-      <span>Your certificate will also be sent to your WhatsApp
-      <strong>{{ registration.whatsapp_number }}</strong> after the webinar ends.</span>
+      <span>📧</span>
+      {% if certificate_emailed %}
+      <span>Your certificate (PDF) has just been sent to
+      <strong>{{ registration.email }}</strong>. Please check your inbox and spam folder.</span>
+      {% elif registration.certificate_sent %}
+      <span>Your certificate (PDF) was already sent to
+      <strong>{{ registration.email }}</strong>. Please check your inbox and spam folder.</span>
+      {% else %}
+      <span>We could not send the email right now. You can download your certificate with the button above,
+      or contact us at contact@dds-mali.com.</span>
+      {% endif %}
     </div>
     {% endif %}
   </div>
