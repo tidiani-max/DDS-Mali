@@ -1,11 +1,12 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.http import HttpResponse, Http404
+from django.conf import settings
 from django.contrib import messages
 from django.utils import timezone
 from .models import Webinar, WebinarRegistration
 from .forms import WebinarRegistrationForm
 from .utils.certificate import generate_certificate
-from .utils.emails import send_webinar_confirmation
+from .utils.emails import send_webinar_confirmation, send_certificate_email
 
 
 def webinar_list(request):
@@ -67,6 +68,7 @@ def checkin(request, pk):
     checked_in = False
     error = None
     registration = None
+    certificate_emailed = False
 
     if request.method == 'POST':
         email = request.POST.get('email', '').strip().lower()
@@ -85,6 +87,13 @@ def checkin(request, pk):
                     registration.attended = True
                     registration.save()
                     checked_in = True
+                if webinar.certificate_enabled and not registration.certificate_sent:
+                    cert_url = f"{settings.SITE_URL}{registration.certificate_url()}"
+                    result = send_certificate_email(registration, cert_url)
+                    if result['success']:
+                        registration.certificate_sent = True
+                        registration.save(update_fields=['certificate_sent'])
+                        certificate_emailed = True
             except WebinarRegistration.DoesNotExist:
                 error = 'No registration found for that email. Make sure you registered first.'
 
@@ -93,6 +102,7 @@ def checkin(request, pk):
         'checked_in': checked_in,
         'registration': registration,
         'error': error,
+        'certificate_emailed': certificate_emailed,
     }
     return render(request, 'webinars/Checkin.html', ctx)
 

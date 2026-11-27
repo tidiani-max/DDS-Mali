@@ -1,143 +1,121 @@
-"""
-Generate PDF e-certificates using ReportLab.
-"""
 import io
-import qrcode
-from reportlab.lib.pagesizes import A4, landscape
-from reportlab.lib.units import cm
-from reportlab.lib import colors
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Image as RLImage, HRFlowable
-from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
-from reportlab.lib.enums import TA_CENTER
-from reportlab.pdfgen import canvas
+from pathlib import Path
+
 from django.conf import settings
+from django.utils import timezone
+from PIL import Image
+from reportlab.lib.utils import ImageReader, simpleSplit
+from reportlab.pdfgen import canvas
+
+PAGE_W, PAGE_H = 1200, 896
+CREAM = (0xF9 / 255, 0xF7 / 255, 0xF2 / 255)
+NAVY = (0x0B / 255, 0x25 / 255, 0x45 / 255)
+GREY = (0.45, 0.45, 0.45)
+
+MOIS_FR = [
+    'janvier', 'février', 'mars', 'avril', 'mai', 'juin',
+    'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre',
+]
+
+
+def _template_path():
+    return Path(settings.BASE_DIR) / 'static' / 'certificate' / 'certificate_template.png'
+
+
+def _safe(text):
+    return text.encode('cp1252', 'replace').decode('cp1252')
+
+
+def _y(y_img):
+    return PAGE_H - y_img
+
+
+def _mask(c, x0, x1, y0_img, y1_img):
+    c.setFillColorRGB(*CREAM)
+    c.rect(x0, _y(y1_img), x1 - x0, y1_img - y0_img, fill=1, stroke=0)
+
+
+def _fit(c, text, font, size, max_w, min_size=14):
+    while size > min_size and c.stringWidth(text, font, size) > max_w:
+        size -= 1
+    return size
+
+
+def _duration_fr(minutes):
+    h, m = divmod(int(minutes), 60)
+    if h and m:
+        return f'{h} h {m:02d} min'
+    if h:
+        return f'{h} h'
+    return f'{m} min'
+
+
+def _date_fr(dt):
+    dt = timezone.localtime(dt) if timezone.is_aware(dt) else dt
+    return dt.day, MOIS_FR[dt.month - 1], dt.year
 
 
 def generate_certificate(registration):
-    """
-    Generate a PDF certificate for a webinar registration.
-    Returns bytes of the PDF.
-    """
+    """Return the PDF bytes of the certificate (template + dynamic French text)."""
+    webinar = registration.webinar
+    jour, mois, annee = _date_fr(webinar.date)
+
     buffer = io.BytesIO()
-    w, h = landscape(A4)
+    c = canvas.Canvas(buffer, pagesize=(PAGE_W, PAGE_H))
+    c.setTitle(_safe(f'Certificat - {registration.full_name}'))
 
-    c = canvas.Canvas(buffer, pagesize=landscape(A4))
+    with Image.open(_template_path()) as img:
+        c.drawImage(ImageReader(img.convert('RGB')), 0, 0, width=PAGE_W, height=PAGE_H)
 
-    # ── Background gradient feel ──────────────────────────
-    c.setFillColorRGB(0.04, 0.12, 0.28)   # dark navy
-    c.rect(0, 0, w, h, fill=1, stroke=0)
+    _mask(c, 240, 960, 587, 625)
+    _mask(c, 240, 960, 626, 661)
+    _mask(c, 440, 740, 662, 696)
+    _mask(c, 204, 392, 737, 759)
 
-    # Gold border outer
-    c.setStrokeColorRGB(0.788, 0.635, 0.153)
-    c.setLineWidth(6)
-    c.rect(18, 18, w-36, h-36, fill=0, stroke=1)
+    name = _safe(registration.full_name.strip())
+    size = _fit(c, name, 'Times-BoldItalic', 36, 640, 18)
+    c.setFillColorRGB(*NAVY)
+    c.setFont('Times-BoldItalic', size)
+    c.drawCentredString(PAGE_W / 2, _y(534) + 8, name)
 
-    # Gold border inner
-    c.setLineWidth(1.5)
-    c.rect(26, 26, w-52, h-52, fill=0, stroke=1)
-
-    # ── Header area ───────────────────────────────────────
-    # DDS logo text
-    c.setFillColorRGB(0.788, 0.635, 0.153)  # gold
-    c.setFont('Helvetica-Bold', 13)
-    c.drawCentredString(w/2, h-58, 'DIAWARA DIGITAL & SOFTWARE')
-
-    c.setFillColorRGB(0.220, 0.757, 0.957)  # cyan
-    c.setFont('Helvetica', 10)
-    c.drawCentredString(w/2, h-74, 'Empowering Africa & Southeast Asia')
-
-    # Horizontal divider
-    c.setStrokeColorRGB(0.788, 0.635, 0.153)
-    c.setLineWidth(1)
-    c.line(60, h-84, w-60, h-84)
-
-    # Certificate of Completion
-    c.setFillColorRGB(0.788, 0.635, 0.153)
-    c.setFont('Helvetica-Bold', 36)
-    c.drawCentredString(w/2, h-140, 'CERTIFICATE OF COMPLETION')
-
-    # This certifies that
-    c.setFillColorRGB(1, 1, 1)
-    c.setFont('Helvetica', 14)
-    c.drawCentredString(w/2, h-176, 'This is to certify that')
-
-    # Participant name
-    c.setFillColorRGB(0.220, 0.757, 0.957)  # cyan
-    c.setFont('Helvetica-Bold', 32)
-    c.drawCentredString(w/2, h-218, registration.full_name.upper())
-
-    # Name underline
-    c.setStrokeColorRGB(0.220, 0.757, 0.957)
-    c.setLineWidth(1.5)
-    name_w = c.stringWidth(registration.full_name.upper(), 'Helvetica-Bold', 32)
-    c.line(w/2 - name_w/2, h-224, w/2 + name_w/2, h-224)
-
-    # Has successfully completed
-    c.setFillColorRGB(1, 1, 1)
-    c.setFont('Helvetica', 14)
-    c.drawCentredString(w/2, h-252, 'has successfully completed the online webinar')
-
-    # Webinar title
-    c.setFillColorRGB(0.788, 0.635, 0.153)
-    c.setFont('Helvetica-Bold', 20)
-    title = registration.webinar.title
-    # Wrap long titles
-    if len(title) > 55:
-        mid = title.rfind(' ', 0, 55)
-        c.drawCentredString(w/2, h-282, f'"{title[:mid]}"')
-        c.drawCentredString(w/2, h-306, f'"{title[mid+1:]}"')
-        date_y = h-336
+    title = _safe(webinar.title.strip().upper())
+    t_size = 21
+    lines = simpleSplit(title, 'Helvetica-Bold', t_size, 800)
+    while len(lines) > 2 and t_size > 12:
+        t_size -= 1
+        lines = simpleSplit(title, 'Helvetica-Bold', t_size, 800)
+    if len(lines) > 2:
+        lines = lines[:2]
+    if len(lines) == 2:
+        t_size = min(t_size, 17)
+        lines = simpleSplit(title, 'Helvetica-Bold', t_size, 800)[:2]
+    c.setFillColorRGB(*NAVY)
+    c.setFont('Helvetica-Bold', t_size)
+    if len(lines) == 1:
+        c.drawCentredString(PAGE_W / 2, _y(612), lines[0])
     else:
-        c.drawCentredString(w/2, h-282, f'"{title}"')
-        date_y = h-316
+        c.drawCentredString(PAGE_W / 2, _y(605), lines[0])
+        c.drawCentredString(PAGE_W / 2, _y(624), lines[1])
 
-    # Date
-    c.setFillColorRGB(1, 1, 1)
-    c.setFont('Helvetica', 13)
-    date_str = registration.webinar.date.strftime('%B %d, %Y')
-    c.drawCentredString(w/2, date_y, f'Held on {date_str}')
+    sub = _safe(
+        f"(Durée : {_duration_fr(webinar.duration_minutes)} – Intervenant : {webinar.speaker_name})"
+    )
+    s_size = _fit(c, sub, 'Helvetica', 18, 800, 11)
+    c.setFillColorRGB(0.1, 0.1, 0.1)
+    c.setFont('Helvetica', s_size)
+    c.drawCentredString(PAGE_W / 2, _y(649), sub)
 
-    # Speaker
-    c.setFont('Helvetica-Oblique', 12)
-    c.setFillColorRGB(0.8, 0.8, 0.8)
-    c.drawCentredString(w/2, date_y-24,
-        f'Speaker: {registration.webinar.speaker_name} – {registration.webinar.speaker_role}'
-        + (f' at {registration.webinar.speaker_company}' if registration.webinar.speaker_company else ''))
+    c.setFont('Helvetica', 20)
+    c.drawCentredString(PAGE_W / 2, _y(684), _safe(f'Le {jour} {mois.capitalize()} {annee}'))
 
-    # ── Bottom section ────────────────────────────────────
-    bottom_y = 80
+    c.setFillColorRGB(*NAVY)
+    c.setFont('Helvetica-Bold', 14)
+    c.drawCentredString(293, _y(752), _safe(f'{jour} {mois} {annee}'.upper()))
 
-    # Signature line - left
-    c.setStrokeColorRGB(0.788, 0.635, 0.153)
-    c.setLineWidth(1)
-    c.line(80, bottom_y + 30, 240, bottom_y + 30)
-    c.setFillColorRGB(0.788, 0.635, 0.153)
-    c.setFont('Helvetica-Bold', 11)
-    c.drawCentredString(160, bottom_y + 16, 'Cheick Tidiani Diawara')
-    c.setFillColorRGB(1, 1, 1)
-    c.setFont('Helvetica', 10)
-    c.drawCentredString(160, bottom_y + 4, 'Founder, DDS Mali')
+    c.setFillColorRGB(*GREY)
+    c.setFont('Helvetica', 9)
+    c.drawCentredString(PAGE_W / 2, _y(796), f'Code : {registration.certificate_code}')
 
-    # Certificate code - center
-    c.setFillColorRGB(0.6, 0.6, 0.6)
-    c.setFont('Helvetica', 8)
-    c.drawCentredString(w/2, bottom_y + 16, f'Certificate ID: {str(registration.certificate_code)[:18].upper()}')
-    c.drawCentredString(w/2, bottom_y + 5, 'Verify at: dds-mali.com/verify')
-
-    # QR code - right
-    qr_data = f"{getattr(settings, 'SITE_URL', 'http://localhost:8000')}/webinars/certificate/{registration.certificate_code}/"
-    qr_img = qrcode.make(qr_data)
-    qr_buffer = io.BytesIO()
-    qr_img.save(qr_buffer, format='PNG')
-    qr_buffer.seek(0)
-
-    from reportlab.lib.utils import ImageReader
-    qr_reader = ImageReader(qr_buffer)
-    c.drawImage(qr_reader, w - 130, bottom_y - 10, width=80, height=80, mask='auto')
-    c.setFillColorRGB(0.6, 0.6, 0.6)
-    c.setFont('Helvetica', 8)
-    c.drawCentredString(w - 90, bottom_y - 14, 'Scan to verify')
-
+    c.showPage()
     c.save()
-    buffer.seek(0)
     return buffer.getvalue()
