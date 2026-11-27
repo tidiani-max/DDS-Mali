@@ -71,5 +71,3 @@ class ScholarshipApplication(models.Model):
     def __str__(self):
         return f"{self.full_name} → {self.scholarship.title}"
 
-    def whatsapp_clean(self):
-        return self.whatsapp_number.replace('+','').replace(' ','').replace('-','')

@@ -6,7 +6,7 @@ from django.contrib import messages
 from django.shortcuts import redirect
 from .models import Webinar, WebinarRegistration
 from .utils.certificate import generate_certificate
-from .utils.whatsapp import send_certificate_whatsapp, send_webinar_confirmation
+from .utils.emails import send_certificate_email
 from django.conf import settings
 
 
@@ -38,11 +38,11 @@ class WebinarRegistrationInline(admin.TabularInline):
             return format_html(
                 '<a href="../../../webinarregistration/{}/send-cert/" '
                 'style="background:#16a34a;color:white;padding:4px 10px;'
-                'border-radius:4px;text-decoration:none;font-size:12px;">📱 WA</a>',
+                'border-radius:4px;text-decoration:none;font-size:12px;">✉️ Email</a>',
                 obj.pk
             )
         return '—'
-    send_cert_btn.short_description = 'Send via WA'
+    send_cert_btn.short_description = 'Send by email'
 
 
 @admin.register(Webinar)
@@ -138,17 +138,17 @@ class WebinarAdmin(admin.ModelAdmin):
         sent = 0
         for reg in attended:
             cert_url = f"{site_url()}/webinars/certificate/{reg.certificate_code}/"
-            result = send_certificate_whatsapp(reg, cert_url)
+            result = send_certificate_email(reg, cert_url)
             if result['success']:
                 reg.certificate_sent = True
                 reg.save()
                 sent += 1
         if sent:
-            messages.success(request, f'✅ Certificates sent to {sent} participants via WhatsApp.')
+            messages.success(request, f'✅ Certificates emailed to {sent} participants.')
         else:
             messages.warning(request,
-                '⚠️ No certificates sent. Make sure WhatsApp token is configured '
-                'and participants are marked as attended.')
+                '⚠️ No certificates sent. Check Gmail SMTP settings '
+                'and that participants are marked as attended.')
         return redirect(f'/admin/webinars/webinar/{webinar_id}/change/')
 
 
@@ -160,7 +160,7 @@ class WebinarRegistrationAdmin(admin.ModelAdmin):
     list_editable = ('attended',)
     search_fields = ('full_name', 'email', 'whatsapp_number')
     readonly_fields = ('certificate_code', 'certificate_url_display', 'registered_at')
-    actions       = ['mark_attended', 'send_certificates_wa', 'download_certificate']
+    actions       = ['mark_attended', 'send_certificates_email', 'download_certificate']
 
     fieldsets = (
         ('👤 Participant', {
@@ -189,7 +189,7 @@ class WebinarRegistrationAdmin(admin.ModelAdmin):
         send_url = f"/admin/webinars/webinarregistration/{obj.pk}/send-cert/"
         return format_html(
             '<a href="{}" target="_blank" style="margin-right:4px;font-size:12px;">📄</a>'
-            '<a href="{}" style="font-size:12px;">📱</a>',
+            '<a href="{}" style="font-size:12px;">✉️</a>',
             cert_url, send_url
         )
     actions_col.short_description = 'Actions'
@@ -209,15 +209,15 @@ class WebinarRegistrationAdmin(admin.ModelAdmin):
             messages.error(request, f'❌ {reg.full_name} is not marked as attended yet.')
             return redirect('/admin/webinars/webinarregistration/')
         cert_url = f"{site_url()}/webinars/certificate/{reg.certificate_code}/"
-        result = send_certificate_whatsapp(reg, cert_url)
+        result = send_certificate_email(reg, cert_url)
         if result['success']:
             reg.certificate_sent = True
             reg.save()
-            messages.success(request, f'✅ Certificate sent to {reg.full_name} on WhatsApp.')
+            messages.success(request, f'✅ Certificate emailed to {reg.full_name} ({reg.email}).')
         else:
             messages.error(request,
-                f'❌ WhatsApp send failed: {result["message"]}. '
-                f'Make sure WHATSAPP_API_TOKEN is set in settings.py')
+                f'❌ Email failed: {result["message"]}. '
+                f'Check EMAIL_HOST_USER / EMAIL_HOST_PASSWORD.')
         return redirect('/admin/webinars/webinarregistration/')
 
     def mark_attended(self, request, queryset):
@@ -225,24 +225,29 @@ class WebinarRegistrationAdmin(admin.ModelAdmin):
         self.message_user(request, f'✅ {updated} participants marked as attended.')
     mark_attended.short_description = '✅ Mark as attended'
 
-    def send_certificates_wa(self, request, queryset):
+    def send_certificates_email(self, request, queryset):
         sent = 0
         skipped = 0
+        failed = 0
         for reg in queryset:
             if not reg.attended:
                 skipped += 1
                 continue
             cert_url = f"{site_url()}/webinars/certificate/{reg.certificate_code}/"
-            result = send_certificate_whatsapp(reg, cert_url)
+            result = send_certificate_email(reg, cert_url)
             if result['success']:
                 reg.certificate_sent = True
                 reg.save()
                 sent += 1
-        msg = f'📱 Sent {sent} certificates via WhatsApp.'
+            else:
+                failed += 1
+        msg = f'✉️ {sent} certificate(s) emailed.'
         if skipped:
             msg += f' {skipped} skipped (not attended).'
+        if failed:
+            msg += f' {failed} failed (check SMTP settings).'
         self.message_user(request, msg)
-    send_certificates_wa.short_description = '📱 Send certificates via WhatsApp'
+    send_certificates_email.short_description = '✉️ Send certificates by email'
 
     def download_certificate(self, request, queryset):
         if queryset.count() == 1:

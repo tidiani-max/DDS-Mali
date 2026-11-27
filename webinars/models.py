@@ -74,6 +74,3 @@ class WebinarRegistration(models.Model):
     def certificate_url(self):
         return f"/webinars/certificate/{self.certificate_code}/"
 
-    def whatsapp_clean(self):
-        """Return clean number for WhatsApp API (digits only, no +)"""
-        return self.whatsapp_number.replace('+','').replace(' ','').replace('-','')

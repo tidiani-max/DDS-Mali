@@ -2,7 +2,7 @@ from django.contrib import admin
 from django.utils.html import format_html
 from django.contrib import messages
 from .models import Scholarship, ScholarshipApplication
-from .utils.whatsapp import send_scholarship_status_update
+from .utils.emails import send_scholarship_status_update
 
 
 class ScholarshipApplicationInline(admin.TabularInline):
@@ -51,7 +51,7 @@ class ScholarshipAdmin(admin.ModelAdmin):
 @admin.register(ScholarshipApplication)
 class ScholarshipApplicationAdmin(admin.ModelAdmin):
     list_display  = ('full_name', 'whatsapp_number', 'email', 'scholarship_name',
-                     'nationality', 'status_badge', 'submitted_at', 'send_wa_btn')
+                     'nationality', 'status_badge', 'submitted_at')
     list_filter   = ('status', 'scholarship__country', 'scholarship__level')
     search_fields = ('full_name', 'email', 'whatsapp_number', 'nationality')
     readonly_fields = ('submitted_at', 'updated_at')
@@ -85,39 +85,28 @@ class ScholarshipApplicationAdmin(admin.ModelAdmin):
         )
     status_badge.short_description = 'Status'
 
-    def send_wa_btn(self, obj):
-        return format_html(
-            '<a href="notify/{}/" style="background:#16a34a;color:white;padding:3px 8px;border-radius:4px;text-decoration:none;font-size:11px;">📱 Notify</a>',
-            obj.pk
-        )
-    send_wa_btn.short_description = 'WhatsApp'
+    def _set_status_and_notify(self, request, queryset, status, label):
+        queryset.update(status=status)
+        sent = failed = 0
+        for app in queryset:  # re-fetched with the new status
+            if send_scholarship_status_update(app)['success']:
+                sent += 1
+            else:
+                failed += 1
+        msg = f'{label}: {queryset.count()} application(s), {sent} email(s) sent.'
+        if failed:
+            msg += f' {failed} failed (check SMTP settings).'
+        self.message_user(request, msg,
+                          level=messages.WARNING if failed else messages.SUCCESS)
 
     def notify_reviewing(self, request, queryset):
-        queryset.update(status='reviewing')
-        sent = 0
-        for app in queryset:
-            r = send_scholarship_status_update(app)
-            if r['success']:
-                sent += 1
-        self.message_user(request, f'✅ {queryset.count()} marked as reviewing, {sent} WA notifications sent.')
-    notify_reviewing.short_description = '🔍 Mark reviewing + notify via WhatsApp'
+        self._set_status_and_notify(request, queryset, 'reviewing', '🔍 Marked as reviewing')
+    notify_reviewing.short_description = '🔍 Mark reviewing + notify by email'
 
     def notify_accepted(self, request, queryset):
-        queryset.update(status='accepted')
-        sent = 0
-        for app in queryset:
-            r = send_scholarship_status_update(app)
-            if r['success']:
-                sent += 1
-        self.message_user(request, f'🎉 {queryset.count()} accepted, {sent} WA notifications sent.')
-    notify_accepted.short_description = '✅ Accept + notify via WhatsApp'
+        self._set_status_and_notify(request, queryset, 'accepted', '🎉 Accepted')
+    notify_accepted.short_description = '✅ Accept + notify by email'
 
     def notify_rejected(self, request, queryset):
-        queryset.update(status='rejected')
-        sent = 0
-        for app in queryset:
-            r = send_scholarship_status_update(app)
-            if r['success']:
-                sent += 1
-        self.message_user(request, f'{queryset.count()} rejected, {sent} WA notifications sent.')
-    notify_rejected.short_description = '❌ Reject + notify via WhatsApp'
+        self._set_status_and_notify(request, queryset, 'rejected', 'Rejected')
+    notify_rejected.short_description = '❌ Reject + notify by email'

@@ -5,7 +5,7 @@ from django.utils import timezone
 from .models import Webinar, WebinarRegistration
 from .forms import WebinarRegistrationForm
 from .utils.certificate import generate_certificate
-from .utils.whatsapp import send_webinar_confirmation
+from .utils.emails import send_webinar_confirmation
 
 
 def webinar_list(request):
@@ -44,9 +44,14 @@ def webinar_detail(request, pk):
                 reg = form.save(commit=False)
                 reg.webinar = webinar
                 reg.save()
-                send_webinar_confirmation(reg)
+                result = send_webinar_confirmation(reg)
                 messages.success(request,
-                    '🎉 You are registered! Check WhatsApp for confirmation with the meeting link.')
+                    '🎉 Inscription confirmée ! / You are registered! '
+                    'Check your email for the confirmation and meeting link.')
+                if not result['success']:
+                    messages.warning(request,
+                        '⚠️ Le courriel de confirmation n\'a pas pu être envoyé. '
+                        '/ The confirmation email could not be sent. We will contact you.')
                 return redirect('webinars:detail', pk=pk)
 
     return render(request, 'webinars/detail.html', {'webinar': webinar, 'form': form})

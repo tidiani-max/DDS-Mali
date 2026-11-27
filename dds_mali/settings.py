@@ -97,14 +97,20 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# ─── Email ───────────────────────────────────────────────
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+# ─── Email (Gmail SMTP) ──────────────────────────────────
+# For local dev without credentials: set env EMAIL_BACKEND=django.core.mail.backends.console.EmailBackend
+EMAIL_BACKEND = os.environ.get('EMAIL_BACKEND', 'django.core.mail.backends.smtp.EmailBackend')
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_TIMEOUT = 20
+EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
+DEFAULT_FROM_EMAIL = os.environ.get(
+    'DEFAULT_FROM_EMAIL',
+    f'Diawara Digital & Software <{EMAIL_HOST_USER}>' if EMAIL_HOST_USER else 'contact@dds-mali.com',
+)
 CONTACT_EMAIL = 'contact@dds-mali.com'
-
-# ─── WhatsApp (Fonnte API) ───────────────────────────────
-WHATSAPP_API_TOKEN = os.environ.get('WHATSAPP_API_TOKEN', '')
-WHATSAPP_API_URL   = 'https://api.fonnte.com/send'
-WHATSAPP_SENDER    = os.environ.get('WHATSAPP_SENDER', '')
 
 # ─── AI Integrations ─────────────────────────────────────
 ANTHROPIC_API_KEY = os.environ.get('ANTHROPIC_API_KEY', '')

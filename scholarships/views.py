@@ -2,7 +2,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
 from .models import Scholarship, ScholarshipApplication
 from .forms import ScholarshipApplicationForm
-from webinars.utils.whatsapp import send_scholarship_confirmation
+from .utils.emails import send_scholarship_confirmation
 
 
 def scholarship_list(request):
@@ -41,11 +41,15 @@ def scholarship_detail(request, pk):
             app = form.save(commit=False)
             app.scholarship = scholarship
             app.save()
-            # Send WhatsApp confirmation
-            send_scholarship_confirmation(app)
+            # Send email confirmation
+            result = send_scholarship_confirmation(app)
             messages.success(request,
-                f'✅ Application submitted! Ref: APP-{app.pk:05d}. '
-                'Check WhatsApp for confirmation.')
+                f'✅ Candidature envoyée / Application submitted! Ref: APP-{app.pk:05d}. '
+                'Check your email for confirmation.')
+            if not result['success']:
+                messages.warning(request,
+                    '⚠️ Le courriel de confirmation n\'a pas pu être envoyé. '
+                    '/ The confirmation email could not be sent.')
             return redirect('scholarships:detail', pk=pk)
 
     return render(request, 'scholarships/detail.html', {'scholarship': scholarship, 'form': form})
