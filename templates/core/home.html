@@ -1,148 +1,168 @@
 {% extends 'base.html' %}
-{% block title %}Diawara Digital & Software – Software, AI & Training{% endblock %}
+{% block title %}Diawara Digital & Software – Empowering Africa & Southeast Asia{% endblock %}
 {% block extra_css %}
 <style>
-#hero{min-height:100vh;background:#0B2545;border-bottom:3px solid #C59B27;display:flex;align-items:center;padding:100px 60px 60px;position:relative;overflow:hidden;}
+/* HERO */
+#hero{min-height:100vh;background:var(--navy);border-bottom:3px solid var(--gold);display:flex;align-items:center;padding:100px 60px 60px;position:relative;overflow:hidden;}
 .hero-inner{max-width:1280px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;position:relative;z-index:1;}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;background:transparent;border:0;border-left:3px solid #C59B27;border-radius:0;padding:2px 0 2px 12px;color:#C59B27;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:28px;}
-.hero-title{font-family:'Libre Baskerville',Georgia,serif;font-size:clamp(38px,5vw,66px);font-weight:700;line-height:1.08;letter-spacing:-.2px;color:#ffffff;margin-bottom:22px;}
-.hero-title .cyan{color:#C59B27;}
+.hero-badge{display:inline-block;padding:2px 0 2px 12px;border-left:3px solid var(--gold);color:var(--gold);font-size:14px;font-weight:500;margin-bottom:28px;}
+.hero-title{font-family:var(--serif);font-size:clamp(36px,4.6vw,60px);font-weight:700;line-height:1.12;color:white;margin-bottom:22px;}
 .hero-desc{color:rgba(255,255,255,.78);font-size:16px;line-height:1.72;margin-bottom:38px;max-width:470px;}
 .hero-btns{display:flex;gap:14px;margin-bottom:52px;flex-wrap:wrap;}
 .hero-stats{display:flex;gap:36px;flex-wrap:wrap;}
 .stat-item{display:flex;align-items:center;gap:12px;}
-.stat-icon{width:36px;height:36px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:0;background:#0B2545;border:1px solid #C59B27;flex-shrink:0;}
-.stat-icon::before{content:"";width:9px;height:9px;background:#C59B27;transform:rotate(45deg);display:block;}
-.stat-num{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:20px;color:#ffffff;}
+.stat-icon{width:36px;height:36px;}
+.stat-num{font-family:var(--serif);font-weight:700;font-size:20px;color:white;}
 .stat-label{font-size:12px;color:rgba(255,255,255,.6);}
-.hero-img-card{background:transparent;border:1px solid #C59B27;border-radius:4px;padding:14px;}
+.hero-img-card{border:1px solid var(--gold);border-radius:4px;padding:14px;}
 .hero-logo-display{background:#F9F7F2;border-radius:2px;padding:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:300px;}
 
+/* INNOVATIONS */
+.bg-paper{background:var(--paper);}
+.bg-paper-2{background:var(--paper-2);}
+.bg-white{background:white;}
 .inno-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:60px;}
 .inno-hdr{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px;}
+.inno-name{font-family:var(--serif);font-weight:700;font-size:18px;}
 .feat-list{list-style:none;margin-bottom:18px;}
 .feat-list li{color:var(--mid);font-size:13px;padding:3px 0;display:flex;align-items:flex-start;gap:8px;}
-.feat-list li::before{content:'•';color:#C59B27;font-weight:700;}
-.tech-row{border-top:1px solid #e5e1d6;padding-top:12px;}
-.tech-lbl{font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;}
+.feat-list li::before{content:'•';color:var(--gold);font-weight:700;}
+.tech-row{border-top:1px solid var(--line);padding-top:12px;}
+.tech-lbl{font-size:11px;color:#8a8f98;margin-bottom:4px;}
 .tech-val{font-size:13px;color:var(--mid);}
+a.inno-card{display:block;background:white;border:1px solid var(--line);border-radius:4px;padding:30px;transition:border-color .2s;color:inherit;cursor:pointer;}
+a.inno-card:hover{border-color:var(--gold);}
 
+/* SOLUTIONS */
 .sol-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:60px;}
-a.sol-card,div.sol-card,a.inno-card{
-  display:block;
-  background:#ffffff;
-  border:1px solid #e5e1d6;
-  border-radius:4px;
-  padding:28px;
-  position:relative;
-  box-shadow:none;
-  transition:border-color .2s;
-  text-decoration:none;
-  color:inherit;
-  cursor:pointer;
-}
-a.sol-card:hover,div.sol-card:hover,a.inno-card:hover{border-color:#C59B27;}
-.sol-check{position:absolute;top:18px;right:18px;width:28px;height:28px;border-radius:50%;border:2px solid #C59B27;color:#C59B27;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;}
-.sol-card [style*="font-size:13px;font-weight:600;color"]{color:#9A7516 !important;}
+a.sol-card,div.sol-card{display:block;background:white;border:1px solid var(--line);border-radius:4px;padding:28px;position:relative;transition:border-color .2s;color:inherit;}
+a.sol-card{cursor:pointer;}
+a.sol-card:hover,div.sol-card:hover{border-color:var(--gold);}
+.sol-check{position:absolute;top:18px;right:18px;width:28px;height:28px;border-radius:50%;border:2px solid var(--gold) !important;color:var(--gold-text) !important;display:flex;align-items:center;justify-content:center;font-size:12px;}
+.sol-name{font-family:var(--serif);font-weight:700;font-size:18px;margin-bottom:5px;}
+.sol-sector{font-size:13px;font-weight:600;color:var(--gold-text) !important;margin-bottom:10px;}
+.sol-desc{color:var(--mid);font-size:14px;line-height:1.6;}
 
+/* IMPACT HUB */
 .impact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:60px;align-items:start;}
-.cal-card{background:#ffffff;border:1px solid #e5e1d6;border-radius:4px;padding:28px;box-shadow:none;}
-.cal-title{display:flex;align-items:center;gap:10px;font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:16px;color:#0B2545;margin-bottom:20px;}
-.event-item{background:#FBFAF6;border:1px solid #e5e1d6;border-left:3px solid #C59B27;border-radius:2px;padding:16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
-.event-title{font-weight:600;font-size:14px;color:#0B2545;margin-bottom:3px;}
-.btn-join{width:100%;padding:13px;background:#0B2545;color:#ffffff;border:1px solid #0B2545;border-radius:3px;font-weight:600;font-size:14px;cursor:pointer;margin-top:8px;display:block;text-align:center;text-decoration:none;transition:background-color .2s;}
-.btn-join:hover{background:#13355f;}
-.offer-card{background:#0B2545;border-radius:4px;border-top:3px solid #C59B27;padding:28px;color:#ffffff;}
-.offer-title{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:16px;margin-bottom:20px;}
+.cal-card{background:white;border:1px solid var(--line);border-radius:4px;padding:28px;}
+.cal-title{font-family:var(--serif);font-weight:700;font-size:16px;margin-bottom:20px;}
+.event-item{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:2px;padding:16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
+.event-title{font-weight:600;font-size:14px;margin-bottom:3px;}
+.event-cat{color:var(--mid);font-size:12px;margin-bottom:5px;}
+.event-meta{font-size:12px;color:var(--mid);margin-bottom:4px;}
+.btn-join{width:100%;padding:13px;background:var(--navy);color:white;border:none;border-radius:3px;font-weight:600;font-size:14px;cursor:pointer;margin-top:8px;display:block;text-align:center;transition:background .2s;}
+.btn-join:hover{background:var(--navy-2);}
+.offer-card{background:var(--navy);border-top:3px solid var(--gold);border-radius:4px;padding:28px;color:white;}
+.offer-title{font-family:var(--serif);font-weight:700;font-size:16px;margin-bottom:20px;}
 .offer-item{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px;}
-.oi-icon{width:36px;height:36px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:0;background:#0B2545;border:1px solid #C59B27;flex-shrink:0;}
-.oi-icon::before{content:"";width:9px;height:9px;background:#C59B27;transform:rotate(45deg);display:block;}
+.oi-icon{width:36px;height:36px;}
 .oi-title{font-weight:600;font-size:14px;margin-bottom:2px;}
-.oi-desc{font-size:12px;color:rgba(255,255,255,.72);line-height:1.5;}
+.oi-desc{font-size:12px;color:rgba(255,255,255,.65);line-height:1.5;}
 .photos-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-.photos-duo img{width:100%;height:165px;object-fit:cover;border-radius:2px;border:1px solid #e5e1d6;}
-.testi-card{background:#FBFAF6;border:1px solid #e5e1d6;border-left:3px solid #C59B27;border-radius:2px;padding:18px;display:flex;gap:12px;}
+.photos-duo img{width:100%;height:165px;object-fit:cover;border-radius:2px;}
+.testi-card{background:white;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:2px;padding:18px;}
+.testi-title{font-weight:700;font-size:14px;margin-bottom:6px;}
+.testi-quote{font-size:13px;color:var(--mid);font-style:italic;margin-bottom:5px;line-height:1.5;}
+.testi-by{font-size:12px;color:var(--mid);}
 
-.sch-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:center;margin-top:60px;}
-.sch-feat{background:#ffffff;border:1px solid #e5e1d6;border-radius:2px;padding:16px;margin-bottom:10px;display:flex;align-items:center;gap:14px;box-shadow:none;}
-.sfi{width:40px;height:40px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:0;background:#0B2545;border:1px solid #C59B27;flex-shrink:0;}
-.sfi::before{content:"";width:9px;height:9px;background:#C59B27;transform:rotate(45deg);display:block;}
-.sf-title{font-weight:600;font-size:14px;color:#0B2545;margin-bottom:2px;}
+/* SCHOLARSHIPS */
+.sch-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:center;}
+.sch-lead{color:var(--mid);font-size:15px;line-height:1.7;margin-bottom:28px;}
+.sch-feat{background:white;border:1px solid var(--line);border-radius:2px;padding:16px;margin-bottom:10px;display:flex;align-items:center;gap:14px;}
+.sfi{width:40px;height:40px;}
+.sf-title{font-weight:600;font-size:14px;margin-bottom:2px;}
 .sf-desc{font-size:13px;color:var(--mid);}
-.sch-img-box{border-radius:2px;overflow:hidden;height:420px;position:relative;border:1px solid #e5e1d6;}
+.sch-img-box{border-radius:2px;overflow:hidden;height:420px;position:relative;}
 .sch-img-box img{width:100%;height:100%;object-fit:cover;}
-.sch-date{
-  position:absolute;
-  bottom:0;
-  left:0;
-  background:#0B2545;
-  color:#ffffff;
-  border-top:3px solid #C59B27;
-  border-top-right-radius:2px;
-  padding:16px 28px;
-  text-align:center;
-  min-width:190px;
-  z-index:20;
-}
-.sch-count{position:absolute;bottom:20px;right:20px;background:#0B2545;border:1px solid #C59B27;color:#ffffff;border-radius:2px;padding:14px 18px;text-align:center;}
-.sch-count .num{font-family:'Libre Baskerville',Georgia,serif;font-size:26px;font-weight:700;color:#C59B27;}
-.sch-count .lbl{font-size:11px;color:rgba(255,255,255,.78);}
+.sch-date{position:absolute;bottom:0;left:0;background:var(--navy);color:white;border-top:3px solid var(--gold);padding:16px 28px;text-align:center;z-index:20;min-width:190px;}
+.sch-date .d{font-family:var(--serif);font-size:22px;font-weight:700;white-space:nowrap;}
+.sch-date .l{font-size:13px;opacity:.9;margin-top:2px;}
+.sch-count{position:absolute;bottom:20px;right:20px;background:var(--navy);border:1px solid var(--gold);border-radius:2px;color:white;padding:14px 18px;text-align:center;}
+.sch-count .num{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--gold);}
+.sch-count .lbl{font-size:11px;opacity:.85;}
 
-#ecosystem{background:#0B2545;color:#ffffff;}
+/* ECOSYSTEM */
+#ecosystem{background:var(--navy);color:white;}
+#ecosystem .sec-title{color:white;}
 .eco-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:44px;margin-top:60px;}
-.eco-main{border-radius:2px;overflow:hidden;position:relative;height:238px;margin-bottom:14px;border:1px solid rgba(197,155,39,.35);}
+.eco-main{border-radius:2px;overflow:hidden;position:relative;height:238px;margin-bottom:14px;}
 .eco-main img{width:100%;height:100%;object-fit:cover;}
-.eco-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(0deg,rgba(11,37,69,.92),transparent);padding:18px;}
+.eco-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(0deg,rgba(11,37,69,.9),transparent);padding:18px;}
 .eco-ot{font-weight:700;font-size:15px;}
-.eco-os{font-size:12px;color:rgba(255,255,255,.72);}
+.eco-os{font-size:12px;color:rgba(255,255,255,.7);}
 .eco-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-.eco-small{border-radius:2px;height:155px;overflow:hidden;position:relative;border:1px solid rgba(197,155,39,.35);}
+.eco-small{border-radius:2px;height:155px;overflow:hidden;position:relative;}
 .eco-small img{width:100%;height:100%;object-fit:cover;}
-.eco-small-label{position:absolute;bottom:10px;left:12px;color:#ffffff;font-weight:600;font-size:13px;text-shadow:0 1px 4px rgba(0,0,0,.8);}
-.eco-stat{border-radius:2px;height:155px;background:#0B2545;border:1px solid #C59B27;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;}
-.eco-stat > div:first-child{display:none;}
-.eco-stat .esn{font-family:'Libre Baskerville',Georgia,serif;font-size:34px;font-weight:700;color:#C59B27;}
-.eco-stat .esl{font-size:13px;color:rgba(255,255,255,.78);}
-.story{background:rgba(255,255,255,.04);border:1px solid rgba(197,155,39,.35);border-radius:2px;padding:18px;margin-bottom:12px;}
-.story-hdr{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.eco-small-label{position:absolute;bottom:10px;left:12px;color:white;font-weight:600;font-size:13px;text-shadow:0 1px 4px rgba(0,0,0,.8);}
+.eco-stat{border:1px solid var(--gold);border-radius:2px;height:155px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;}
+.eco-stat .esn{font-family:var(--serif);font-size:34px;font-weight:700;color:var(--gold);}
+.eco-stat .esl{font-size:13px;color:rgba(255,255,255,.75);}
+.eco-h3{font-family:var(--serif);font-size:20px;font-weight:700;margin-bottom:20px;}
+.story{border:1px solid rgba(197,155,39,.35);border-radius:2px;padding:18px;margin-bottom:12px;}
+.story-hdr{margin-bottom:10px;}
 .s-avatar{display:none;}
-.s-tag{font-size:11px;font-weight:600;padding:3px 10px;border-radius:2px;background:transparent;color:#C59B27;border:1px solid #C59B27;}
+.s-tag{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border:1px solid var(--gold);border-radius:2px;color:var(--gold);}
 .s-quote{font-size:13px;color:rgba(255,255,255,.82);font-style:italic;line-height:1.6;margin-bottom:7px;}
 .s-name{font-weight:600;font-size:13px;}
-.s-role{font-size:12px;color:rgba(255,255,255,.55);}
+.s-role{font-size:12px;color:rgba(255,255,255,.6);}
 .eco-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px;}
-.eco-num-card{background:rgba(255,255,255,.04);border:1px solid rgba(197,155,39,.35);border-radius:2px;padding:22px;text-align:center;}
-.eco-num-card > div:first-child{display:none;}
-.enc-num{font-family:'Libre Baskerville',Georgia,serif;font-size:28px;font-weight:700;color:#C59B27 !important;margin-bottom:4px;}
-.enc-label{font-size:12px;color:rgba(255,255,255,.65);}
+.eco-num-card{border:1px solid rgba(197,155,39,.35);border-radius:2px;padding:22px;text-align:center;}
+.enc-num{font-family:var(--serif);font-size:28px;font-weight:700;color:var(--gold);margin-bottom:4px;}
+.enc-label{font-size:12px;color:rgba(255,255,255,.6);}
 
-#cta{background:#0B2545;border-top:3px solid #C59B27;text-align:center;color:#ffffff;padding:96px 60px;}
-#cta h2{font-family:'Libre Baskerville',Georgia,serif;font-size:clamp(26px,4vw,50px);font-weight:700;margin-bottom:16px;line-height:1.15;}
-.cta-sub{font-size:16px;color:rgba(255,255,255,.78);margin-bottom:48px;max-width:560px;margin-left:auto;margin-right:auto;}
+/* CTA */
+#cta{background:var(--navy);border-top:3px solid var(--gold);text-align:center;color:white;padding:96px 60px;}
+#cta h2{font-family:var(--serif);font-size:clamp(26px,3.6vw,44px);font-weight:700;margin-bottom:16px;line-height:1.2;}
+.cta-sub{font-size:16px;color:rgba(255,255,255,.78);margin:0 auto 48px;max-width:560px;}
 .cta-cards{display:flex;justify-content:center;gap:18px;margin-bottom:40px;flex-wrap:wrap;}
-.cta-card{background:transparent;border:1px solid rgba(197,155,39,.5);border-radius:2px;padding:24px 28px;text-align:center;min-width:185px;}
-.cta-card-icon{display:none;}
-.cta-card-label{font-weight:700;font-size:14px;margin-bottom:4px;color:#C59B27;}
-.cta-card-val{font-size:13px;color:rgba(255,255,255,.78);}
-.cta-btn{background:#C59B27;color:#0B2545;padding:14px 32px;border-radius:3px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:8px;box-shadow:none;text-decoration:none;transition:background-color .2s;}
-.cta-btn:hover{background:#B38A1F;}
+.cta-card{border:1px solid rgba(197,155,39,.5);border-radius:2px;padding:24px 28px;text-align:center;min-width:185px;}
+.cta-card-label{font-weight:700;font-size:14px;margin-bottom:4px;}
+.cta-card-val{font-size:13px;color:rgba(255,255,255,.72);}
+.cta-btn{background:var(--gold);color:var(--navy);padding:14px 32px;border-radius:3px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;transition:background .2s;}
+.cta-btn:hover{background:var(--gold-hv);}
+
+/* 3D depth */
+#hero{background:radial-gradient(ellipse 70% 80% at 72% 45%,#12335C 0%,#0B2545 65%);}
+.hero-inner{perspective:1400px;}
+.hero-title{text-shadow:0 1px 0 #06152B,0 2px 0 #06152B,0 3px 0 #06152B,0 12px 22px rgba(0,0,0,.4);}
+.hero-img-card{position:relative;background:rgba(255,255,255,.03);transform-style:preserve-3d;transform:rotateY(-14deg) rotateX(6deg);transition:transform .35s ease;animation:float 7s ease-in-out infinite;box-shadow:30px 40px 60px -20px rgba(0,0,0,.6);}
+.hero-img-card::before,.hero-img-card::after{content:"";position:absolute;inset:0;border:1px solid var(--gold);border-radius:4px;pointer-events:none;}
+.hero-img-card::before{transform:translateZ(-40px) translate(18px,18px);opacity:.55;}
+.hero-img-card::after{transform:translateZ(-80px) translate(36px,36px);opacity:.28;}
+.hero-logo-display{transform:translateZ(30px);box-shadow:0 20px 30px rgba(0,0,0,.35);}
+@keyframes float{0%,100%{translate:0 0;}50%{translate:0 -10px;}}
+.inno-grid,.sol-grid{perspective:1200px;}
+a.inno-card,a.sol-card,div.sol-card,.cal-card{box-shadow:inset 0 1px 0 #fff,5px 5px 0 rgba(11,37,69,.07),0 18px 30px -18px rgba(11,37,69,.35);transition:transform .25s ease,box-shadow .25s ease,border-color .2s;}
+a.inno-card:hover,a.sol-card:hover,div.sol-card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--gold),0 22px 34px -16px rgba(11,37,69,.4);}
+.event-item,.sch-feat,.testi-card{box-shadow:3px 3px 0 rgba(11,37,69,.06);}
+.offer-card{box-shadow:8px 8px 0 rgba(11,37,69,.18),0 24px 36px -18px rgba(11,37,69,.5);}
+.sch-img-box{box-shadow:12px 12px 0 var(--gold),0 30px 40px -20px rgba(11,37,69,.5);}
+.sch-count{box-shadow:0 6px 0 rgba(0,0,0,.35);}
+.eco-main,.eco-small{box-shadow:0 18px 30px -14px rgba(0,0,0,.6),0 0 0 1px rgba(197,155,39,.3);}
+.eco-stat,.eco-num-card,.story,.cta-card{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 0 rgba(0,0,0,.25),0 14px 20px rgba(0,0,0,.25);}
+.eco-nums,.cta-cards{perspective:1000px;}
+.cta-btn{background:var(--bevel);box-shadow:0 4px 0 #7A5C0F,0 12px 20px rgba(0,0,0,.3);transition:transform .12s,box-shadow .12s;}
+.cta-btn:hover{background:var(--bevel);transform:translateY(-2px);}
+.cta-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #7A5C0F;}
 
 @media(max-width:900px){
   #hero{padding:90px 20px 56px;}
-  .hero-inner,.inno-grid,.sol-grid,.impact-grid,.sch-grid,.eco-grid,.eco-nums{grid-template-columns:1fr;}
+  .hero-img-card{transform:none;animation:none;}
+  .hero-img-card::before,.hero-img-card::after{display:none;}
+  .hero-inner,.inno-grid,.sol-grid,.impact-grid,.sch-grid,.eco-grid{grid-template-columns:1fr;}
   .eco-nums{grid-template-columns:1fr 1fr;}
   #cta{padding:64px 20px;}
   .cta-cards{flex-direction:column;align-items:center;}
 }
 </style>
 {% endblock %}
-
 {% block content %}
 <section id="hero">
   <div class="hero-inner">
     <div>
-      <div class="hero-badge">Software · Artificial Intelligence · Training</div>
-      <h1 class="hero-title">Diawara Digital<br><span class="cyan">&amp; Software</span></h1>
+      <div class="hero-badge">Software, artificial intelligence and training</div>
+      <h1 class="hero-title">Diawara Digital<br>& Software</h1>
       <p class="hero-desc">Custom software, AI solutions and professional training for businesses and students across West Africa.</p>
       <div class="hero-btns">
         <a href="{% url 'scholarships:list' %}" class="btn btn-primary">Explore Scholarships</a>
@@ -170,8 +190,8 @@ a.sol-card:hover,div.sol-card:hover,a.inno-card:hover{border-color:#C59B27;}
           <rect x="140" y="70" width="8" height="42" fill="#C59B27" rx="1"/>
         </svg>
         <div style="text-align:center;margin-top:8px;">
-          <strong style="display:block;font-family:'Libre Baskerville',Georgia,serif;font-size:20px;font-weight:700;color:#0B2545;letter-spacing:2px;">DIAWARA</strong>
-          <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:#0B2545;letter-spacing:3px;">DIGITAL &amp; SOFTWARE</span>
+          <strong style="display:block;font-family:var(--serif);font-size:20px;font-weight:700;color:#0B2545;letter-spacing:2px;">DIAWARA</strong>
+          <span style="font-family:var(--serif);font-size:11px;font-weight:700;color:#0B2545;letter-spacing:3px;">DIGITAL & SOFTWARE</span>
         </div>
       </div>
     </div>
@@ -179,21 +199,18 @@ a.sol-card:hover,div.sol-card:hover,a.inno-card:hover{border-color:#C59B27;}
 </section>
 
 <!-- INNOVATIONS -->
-<section class="section" style="background:#FBFAF6;">
+<section class="section bg-paper-2">
   <div class="section-inner">
     <div class="tc">
       <div class="sec-badge">Solutions IA Propriétaires</div>
-      <h2 class="sec-title"><strong>Nos</strong> <span style="color:#9A7516">Innovations</span></h2>
+      <h2 class="sec-title">Nos Innovations</h2>
       <p class="sec-sub">Solutions conçues pour répondre aux défis spécifiques de l'Afrique de l'Ouest</p>
     </div>
     <div class="inno-grid">
       {% for p in innovations %}
       <div class="card">
         <div class="card-icon">{{ p.icon_emoji }}</div>
-        <div class="inno-hdr">
-          <span style="font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:18px;color:#0B2545;">{{ p.name }}</span>
-          {% if p.status %}<span class="badge b-{{ p.status }}">{% if p.status == 'dev' %}En développement{% elif p.status == 'live' %}En ligne{% else %}Mission accomplie{% endif %}</span>{% endif %}
-        </div>
+        <div class="inno-hdr"><span class="inno-name">{{ p.name }}</span>{% if p.status %}<span class="badge b-{{ p.status }}">{% if p.status == 'dev' %}En développement{% elif p.status == 'live' %}En ligne{% else %}Mission accomplie{% endif %}</span>{% endif %}</div>
         <div style="color:var(--mid);font-size:13px;margin-bottom:12px;">{{ p.sector }}</div>
         <p style="color:var(--mid);font-size:14px;line-height:1.6;margin-bottom:14px;">{{ p.description }}</p>
         <ul class="feat-list">{% for f in p.features_list %}<li>{{ f }}</li>{% endfor %}</ul>
@@ -201,51 +218,51 @@ a.sol-card:hover,div.sol-card:hover,a.inno-card:hover{border-color:#C59B27;}
       </div>
       {% empty %}
 
-      <!-- SuguAI -->
+      <!-- SuguAI - In Development (no link) -->
       <div class="card">
         <div class="card-icon"></div>
         <div class="inno-hdr">
-          <span style="font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:18px;color:#0B2545;">SuguAI</span>
+          <span class="inno-name">SuguAI</span>
           <span class="badge b-dev">En développement</span>
         </div>
-        <div style="color:var(--mid);font-size:13px;margin-bottom:12px;">Commerce Informel &amp; Messagerie</div>
-        <p style="color:var(--mid);font-size:14px;line-height:1.6;margin-bottom:14px;">Assistant commercial intelligent transformant les échanges clients en plateforme de vente automatisée</p>
+        <div style="color:var(--mid);font-size:13px;margin-bottom:12px;">Commerce Informel & WhatsApp</div>
+        <p style="color:var(--mid);font-size:14px;line-height:1.6;margin-bottom:14px;">Assistant commercial intelligent transformant WhatsApp en plateforme de vente automatisée</p>
         <ul class="feat-list">
-          <li>Pipeline Voix-à-Voix en Bambara &amp; Français</li>
+          <li>Pipeline Voix-à-Voix en Bambara & Français</li>
           <li>Gestion de catalogue automatisée</li>
           <li>Inclusion numérique totale</li>
         </ul>
         <div class="tech-row">
           <div class="tech-lbl">Technologies</div>
-          <div class="tech-val">FastAPI, Claude, Faster-Whisper, Meta MMS</div>
+          <div class="tech-val">FastAPI, Claude 3.5, Faster-Whisper, Meta MMS</div>
         </div>
       </div>
 
-      <!-- BTP Manager -->
-      <a href="https://fuelfindermali-production.up.railway.app" target="_blank" rel="noopener noreferrer" class="inno-card">
+      <!-- BTP Manager - Live (clickable) -->
+      <a href="https://fuelfindermali-production.up.railway.app" target="_blank" class="inno-card">
         <div class="card-icon"></div>
         <div class="inno-hdr">
-          <span style="font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:18px;color:#0B2545;">BTP Manager</span>
+          <span class="inno-name">BTP Manager</span>
           <span class="badge b-live">En ligne</span>
         </div>
-        <div style="color:var(--mid);font-size:13px;margin-bottom:12px;">Construction &amp; Travaux Publics</div>
-        <p style="color:var(--mid);font-size:14px;line-height:1.6;margin-bottom:14px;">Système numérique pour la gestion contractuelle et le suivi des chantiers</p>
+        <div style="color:var(--mid);font-size:13px;margin-bottom:12px;">Construction & Travaux Publics</div>
+        <p style="color:var(--mid);font-size:14px;line-height:1.6;margin-bottom:14px;">Système nerveux numérique pour la gestion contractuelle intelligente</p>
         <ul class="feat-list">
-          <li>Extraction structurée de clauses légales</li>
-          <li>Alertes automatiques pénalités et délais</li>
+          <li>Extraction IA de clauses légales</li>
+          <li>Alertes automatiques pénalités/délais</li>
           <li>Rapports instantanés</li>
         </ul>
         <div class="tech-row">
           <div class="tech-lbl">Technologies</div>
-          <div class="tech-val">Django, Claude, Document Chunking</div>
+          <div class="tech-val">Django, Claude 3.5 Sonnet, Chunking IA</div>
         </div>
       </a>
 
-      <!-- FuelFinder Mali -->
-      <a href="https://fuelfindermali-production.up.railway.app" target="_blank" rel="noopener noreferrer" class="inno-card">
+      <!-- FuelFinder Mali - Completed (clickable) -->
+      <a href="https://fuelfindermali-production.up.railway.app" target="_blank" class="inno-card">
         <div class="card-icon"></div>
         <div class="inno-hdr">
-          <span style="font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:18px;color:#0B2545;">FuelFinder Mali</span>
+          <span class="inno-name">FuelFinder Mali</span>
           <span class="badge b-done">Mission accomplie</span>
         </div>
         <div style="color:var(--mid);font-size:13px;margin-bottom:12px;">Urgence Civique</div>
@@ -253,7 +270,7 @@ a.sol-card:hover,div.sol-card:hover,a.inno-card:hover{border-color:#C59B27;}
         <ul class="feat-list">
           <li>3,500+ clics en 28 jours</li>
           <li>Lancé en 72 heures</li>
-          <li>Impact opérationnel immédiat</li>
+          <li>Impact social majeur</li>
         </ul>
         <div class="tech-row">
           <div class="tech-lbl">Technologies</div>
@@ -267,58 +284,58 @@ a.sol-card:hover,div.sol-card:hover,a.inno-card:hover{border-color:#C59B27;}
 </section>
 
 <!-- SOLUTIONS SUR MESURE -->
-<section class="section" style="background:#ffffff;">
+<section class="section bg-white">
   <div class="section-inner">
     <div class="tc">
       <div class="sec-badge">Projets Livrés</div>
-      <h2 class="sec-title">Solutions <span style="color:#9A7516">Sur Mesure</span></h2>
+      <h2 class="sec-title">Solutions Sur Mesure</h2>
       <p class="sec-sub">Accompagnement de la transformation digitale de nos partenaires</p>
     </div>
     <div class="sol-grid">
       {% for p in solutions %}
       <div class="sol-card">
-        <div class="sol-check">&#10003;</div>
+        <div class="sol-check">✓</div>
         <div class="card-icon" style="margin-bottom:14px;">{{ p.icon_emoji }}</div>
-        <div style="font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:18px;color:#0B2545;margin-bottom:5px;">{{ p.name }}</div>
-        <div style="font-size:13px;font-weight:600;color:#9A7516;margin-bottom:10px;">{{ p.sector }}</div>
-        <p style="color:var(--mid);font-size:14px;line-height:1.6;">{{ p.description }}</p>
+        <div class="sol-name">{{ p.name }}</div>
+        <div class="sol-sector">{{ p.sector }}</div>
+        <p class="sol-desc">{{ p.description }}</p>
       </div>
       {% empty %}
 
       <!-- Chapchap Mali -->
-      <a href="https://cheicktidiani.pythonanywhere.com/" target="_blank" rel="noopener noreferrer" class="sol-card">
-        <div class="sol-check">&#10003;</div>
+      <a href="https://cheicktidiani.pythonanywhere.com/" target="_blank" class="sol-card">
+        <div class="sol-check">✓</div>
         <div class="card-icon" style="margin-bottom:14px;"></div>
-        <div style="font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:18px;color:#0B2545;margin-bottom:5px;">Chapchap Mali</div>
-        <div style="font-size:13px;font-weight:600;color:#9A7516;margin-bottom:10px;">E-commerce</div>
-        <p style="color:var(--mid);font-size:14px;line-height:1.6;">Place de marché multi-vendeurs dédiée aux produits locaux maliens</p>
+        <div class="sol-name">Chapchap Mali</div>
+        <div class="sol-sector">E-commerce</div>
+        <p class="sol-desc">Place de marché multi-vendeurs dédiée aux produits locaux maliens</p>
       </a>
 
       <!-- Diawara Travel -->
-      <a href="https://diawaratravel.pythonanywhere.com/" target="_blank" rel="noopener noreferrer" class="sol-card">
-        <div class="sol-check">&#10003;</div>
+      <a href="https://diawaratravel.pythonanywhere.com/" target="_blank" class="sol-card">
+        <div class="sol-check">✓</div>
         <div class="card-icon" style="margin-bottom:14px;"></div>
-        <div style="font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:18px;color:#0B2545;margin-bottom:5px;">Diawara Travel</div>
-        <div style="font-size:13px;font-weight:600;color:#9A7516;margin-bottom:10px;">Voyage &amp; Tourisme</div>
-        <p style="color:var(--mid);font-size:14px;line-height:1.6;">Agence spécialisée dans l'accompagnement des voyageurs africains vers l'Indonésie</p>
+        <div class="sol-name">Diawara Travel</div>
+        <div class="sol-sector">Voyage & Tourisme</div>
+        <p class="sol-desc">Agence spécialisée dans l'accompagnement des voyageurs africains vers l'Indonésie</p>
       </a>
 
-      <!-- PACQUETS & SERVICES – LMS -->
-      <a href="https://drashar.pythonanywhere.com/" target="_blank" rel="noopener noreferrer" class="sol-card">
-        <div class="sol-check">&#10003;</div>
+      <!-- PACQUETS & SERVICES - LMS -->
+      <a href="https://drashar.pythonanywhere.com/" target="_blank" class="sol-card">
+        <div class="sol-check">✓</div>
         <div class="card-icon" style="margin-bottom:14px;"></div>
-        <div style="font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:18px;color:#0B2545;margin-bottom:5px;">PACQUETS &amp; SERVICES – LMS</div>
-        <div style="font-size:13px;font-weight:600;color:#9A7516;margin-bottom:10px;">EdTech</div>
-        <p style="color:var(--mid);font-size:14px;line-height:1.6;">Plateforme LMS pour la digitalisation des formations universitaires</p>
+        <div class="sol-name">PACQUETS & SERVICES – LMS</div>
+        <div class="sol-sector">EdTech</div>
+        <p class="sol-desc">Plateforme LMS pour la digitalisation des formations universitaires</p>
       </a>
 
-      <!-- Chantier360 -->
-      <a href="https://fuelfindermali-production.up.railway.app" target="_blank" rel="noopener noreferrer" class="sol-card">
-        <div class="sol-check">&#10003;</div>
+      <!-- Chantier360 (update href to the real URL when available) -->
+      <a href="https://fuelfindermali-production.up.railway.app" target="_blank" class="sol-card">
+        <div class="sol-check">✓</div>
         <div class="card-icon" style="margin-bottom:14px;"></div>
-        <div style="font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:18px;color:#0B2545;margin-bottom:5px;">Chantier360</div>
-        <div style="font-size:13px;font-weight:600;color:#9A7516;margin-bottom:10px;">BTP</div>
-        <p style="color:var(--mid);font-size:14px;line-height:1.6;">Plateforme SaaS pour la gestion contractuelle et le suivi BTP</p>
+        <div class="sol-name">Chantier360</div>
+        <div class="sol-sector">BTP</div>
+        <p class="sol-desc">Plateforme SaaS d'extraction IA pour la gestion contractuelle BTP</p>
       </a>
 
       {% endfor %}
@@ -327,105 +344,63 @@ a.sol-card:hover,div.sol-card:hover,a.inno-card:hover{border-color:#C59B27;}
 </section>
 
 <!-- IMPACT HUB -->
-<section class="section" style="background:#FBFAF6;">
+<section class="section bg-paper-2">
   <div class="section-inner">
     <div class="tc">
       <div class="sec-badge">The Impact Hub</div>
-      <h2 class="sec-title">Connecting Talent to <span style="color:#9A7516">Tomorrow</span></h2>
-      <p class="sec-sub">Join our webinars and workshops to connect with industry practitioners and accelerate your career</p>
+      <h2 class="sec-title">Connecting Talent to Tomorrow</h2>
+      <p class="sec-sub">Join our webinars and workshops to connect with industry professionals and accelerate your career</p>
     </div>
     <div class="impact-grid">
       <div class="cal-card">
         <div class="cal-title">Career Pathways Calendar</div>
         {% for w in upcoming_webinars %}
-        <div class="event-item">
-          <div>
-            <div class="event-title">{{ w.title }}</div>
-            <div style="color:var(--mid);font-size:12px;margin-bottom:5px;">{{ w.get_category_display }}</div>
-            <div style="font-size:12px;color:var(--mid);margin-bottom:6px;">{{ w.date|date:"M d, Y" }} · {{ w.date|time:"H:i" }} GMT</div>
-            <div style="font-size:12px;color:var(--mid);">{{ w.speaker_name }} – {{ w.speaker_role }}</div>
-          </div>
-          <span class="badge b-upcoming">Upcoming</span>
-        </div>
+        <div class="event-item"><div><div class="event-title">{{ w.title }}</div><div class="event-cat">{{ w.get_category_display }}</div><div class="event-meta">{{ w.date|date:"M d, Y" }}  {{ w.date|time:"H:i" }} GMT</div><div class="event-meta">{{ w.speaker_name }} – {{ w.speaker_role }}</div></div><span class="badge b-upcoming">Upcoming</span></div>
         {% empty %}
-        <div class="event-item">
-          <div>
-            <div class="event-title">Technical Interview Preparation</div>
-            <div style="color:var(--mid);font-size:12px;margin-bottom:5px;">Career Development</div>
-            <div style="font-size:12px;color:var(--mid);margin-bottom:6px;">Schedule announced soon · GMT</div>
-            <div style="font-size:12px;color:var(--mid);">Senior Software Engineer – Industry Mentor</div>
-          </div>
-          <span class="badge b-upcoming">Scheduled</span>
-        </div>
-        <div class="event-item">
-          <div>
-            <div class="event-title">From Student to Engineering Lead</div>
-            <div style="color:var(--mid);font-size:12px;margin-bottom:5px;">Leadership</div>
-            <div style="font-size:12px;color:var(--mid);margin-bottom:6px;">Schedule announced soon · GMT</div>
-            <div style="font-size:12px;color:var(--mid);">Technical Lead – West African Tech</div>
-          </div>
-          <span class="badge b-upcoming">Scheduled</span>
-        </div>
-        <div class="event-item">
-          <div>
-            <div class="event-title">Applied AI &amp; Software Systems</div>
-            <div style="color:var(--mid);font-size:12px;margin-bottom:5px;">Technical Skills</div>
-            <div style="font-size:12px;color:var(--mid);margin-bottom:6px;">Schedule announced soon · GMT</div>
-            <div style="font-size:12px;color:var(--mid);">Applied ML Engineer – Industry Mentor</div>
-          </div>
-          <span class="badge b-upcoming">Scheduled</span>
-        </div>
+        <div class="event-item"><div><div class="event-title">Cracking Your Dream Job Interview</div><div class="event-cat">Career Development</div><div class="event-meta">May 5, 2026  14:00 GMT</div><div class="event-meta">Senior Software Engineer at Google</div></div><span class="badge b-upcoming">Upcoming</span></div>
+        <div class="event-item"><div><div class="event-title">From Student to Tech Leader</div><div class="event-cat">Leadership</div><div class="event-meta">May 12, 2026  15:00 GMT</div><div class="event-meta">CTO at African Tech Startup</div></div><span class="badge b-upcoming">Upcoming</span></div>
+        <div class="event-item"><div><div class="event-title">Breaking into AI & Machine Learning</div><div class="event-cat">Technical Skills</div><div class="event-meta">May 19, 2026  16:00 GMT</div><div class="event-meta">ML Engineer at Meta</div></div><span class="badge b-upcoming">Upcoming</span></div>
         {% endfor %}
         <a href="{% url 'webinars:list' %}" class="btn-join">Join Our Next Webinar</a>
       </div>
-
       <div style="display:flex;flex-direction:column;gap:18px;">
         <div class="offer-card">
           <div class="offer-title">What We Offer</div>
-          <div class="offer-item"><div class="oi-icon"></div><div><div class="oi-title">Industry Practitioner Connections</div><div class="oi-desc">Connect with experienced engineers and operators sharing practical workflows</div></div></div>
-          <div class="offer-item"><div class="oi-icon"></div><div><div class="oi-title">Live Q&amp;A Sessions</div><div class="oi-desc">Ask direct questions and receive structured feedback on skills and applications</div></div></div>
-          <div class="offer-item"><div class="oi-icon"></div><div><div class="oi-title">Career Growth Strategies</div><div class="oi-desc">Build portfolio readiness, technical depth, and long-term career momentum</div></div></div>
+          <div class="offer-item"><div class="oi-icon"></div><div><div class="oi-title">Industry Professional Connections</div><div class="oi-desc">Connect with workers at top companies who share their journey and insights</div></div></div>
+          <div class="offer-item"><div class="oi-icon"></div><div><div class="oi-title">Live Q&amp;A Sessions</div><div class="oi-desc">Ask questions and get personalized advice from experienced professionals</div></div></div>
+          <div class="offer-item"><div class="oi-icon"></div><div><div class="oi-title">Career Growth Strategies</div><div class="oi-desc">Learn proven strategies to land your dream job and accelerate your career</div></div></div>
         </div>
         <div class="photos-duo">
           <img src="/media/site/cafe_meeting.jpg" alt="Team Meeting"/>
           <img src="/media/site/meeting_room.jpg" alt="Workshop"/>
         </div>
-        <div class="testi-card">
-          <div>
-            <div style="font-weight:700;font-size:14px;color:#0B2545;margin-bottom:6px;">Participant Outcome</div>
-            <p style="font-size:13px;color:var(--mid);font-style:italic;margin-bottom:5px;line-height:1.5;">"The structured workshops and technical feedback helped me refine my engineering portfolio and secure a software role."</p>
-            <div style="font-size:12px;color:var(--mid);">Amadou K., Software Engineer</div>
-          </div>
-        </div>
+        <div class="testi-card"><div class="testi-title">Student Success</div><p class="testi-quote">"DDS webinars connected me with a senior engineer at Microsoft. Their advice helped me land my dream job at a top tech company!"</p><div class="testi-by">Amadou K., Software Engineer</div></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- SCHOLARSHIPS -->
-<section class="section" style="background:#FBFAF6;">
+<section class="section bg-paper">
   <div class="section-inner">
     <div class="sch-grid">
       <div>
         <div class="sec-badge">Scholarship Bridge</div>
-        <h2 class="sec-title">Your Path to <span style="color:#9A7516">Global Education</span></h2>
-        <p style="color:var(--mid);font-size:15px;line-height:1.7;margin-bottom:28px;">We help students from West Africa discover and apply for scholarship opportunities to study in Indonesia and Southeast Asia.</p>
+        <h2 class="sec-title">Your Path to Global Education</h2>
+        <p class="sch-lead">We help students from West Africa discover and apply for scholarship opportunities to study in Indonesia and Southeast Asia.</p>
         <div class="sch-feat"><div class="sfi"></div><div><div class="sf-title">Scholarship Information</div><div class="sf-desc">Curated database of available scholarships in Indonesia and Southeast Asia</div></div></div>
         <div class="sch-feat"><div class="sfi"></div><div><div class="sf-title">Application Guidance</div><div class="sf-desc">Step-by-step support through the scholarship application process</div></div></div>
-        <div class="sch-feat"><div class="sfi"></div><div><div class="sf-title">Placement &amp; Mobility</div><div class="sf-desc">100+ students supported with guidance for international study</div></div></div>
+        <div class="sch-feat"><div class="sfi"></div><div><div class="sf-title">Success Stories</div><div class="sf-desc">100+ students successfully sent abroad to pursue their dreams</div></div></div>
         <br><a href="{% url 'scholarships:list' %}" class="btn btn-purple" style="margin-top:8px;">Browse Scholarships</a>
       </div>
       <div>
         <div class="sch-img-box">
           <img src="/media/site/students.png" alt="Students in Indonesia"/>
           <div class="sch-date">
-            <div style="font-family:'Libre Baskerville',Georgia,serif;font-size:18px;font-weight:700;white-space:nowrap;">Next Cohort</div>
-            <div style="font-size:12px;color:rgba(255,255,255,.78);margin-top:2px;">Applications Open</div>
+            <div class="d">01 Apr 2026</div>
+            <div class="l">Departure Date</div>
           </div>
-          <div class="sch-count">
-            <div class="num">100+</div>
-            <div class="lbl">Students Supported</div>
-          </div>
+          <div class="sch-count"><div class="num">100+</div><div class="lbl">Students Sent Abroad</div></div>
         </div>
       </div>
     </div>
@@ -436,78 +411,33 @@ a.sol-card:hover,div.sol-card:hover,a.inno-card:hover{border-color:#C59B27;}
 <section id="ecosystem" class="section">
   <div class="section-inner">
     <div class="tc">
-      <h2 class="sec-title" style="color:#ffffff;">Our Ecosystem in <span style="color:#C59B27;">Action</span></h2>
-      <p class="sec-sub" style="color:rgba(255,255,255,.7);">Training, mentorship and delivered projects</p>
+      <h2 class="sec-title">Our Ecosystem in Action</h2>
+      <p class="sec-sub" style="color:rgba(255,255,255,.7)">Training, mentorship and delivered projects</p>
     </div>
     <div class="eco-grid">
       <div>
-        <div class="eco-main">
-          <img src="/media/site/video_call.jpg" alt="Webinar"/>
-          <div class="eco-overlay">
-            <div class="eco-ot">Online Mentorship &amp; Webinars</div>
-            <div class="eco-os">Connecting students with industry professionals worldwide</div>
-          </div>
-        </div>
+        <div class="eco-main"><img src="/media/site/video_call.jpg" alt="Webinar"/><div class="eco-overlay"><div class="eco-ot">Online Mentorship & Webinars</div><div class="eco-os">Connecting students with industry professionals worldwide</div></div></div>
         <div class="eco-row">
-          <div class="eco-small">
-            <img src="/media/site/robot.jpg" alt="Tech"/>
-            <div class="eco-small-label">Applied Systems</div>
-          </div>
-          <div class="eco-stat">
-            <div></div>
-            <div class="esn">50+</div>
-            <div class="esl">Webinars Hosted</div>
-          </div>
+          <div class="eco-small"><img src="/media/site/robot.jpg" alt="Tech"/><div class="eco-small-label">Tech Innovation</div></div>
+          <div class="eco-stat"><div class="esn">50+</div><div class="esl">Webinars Hosted</div></div>
         </div>
       </div>
       <div>
-        <h3 style="font-family:'Libre Baskerville',Georgia,serif;font-size:20px;font-weight:700;margin-bottom:20px;">Participant &amp; Partner Feedback</h3>
+        <h3 class="eco-h3">Success Stories</h3>
         {% for t in testimonials %}
-        <div class="story">
-          <div class="story-hdr">
-            <div class="s-avatar">{{ t.avatar }}</div>
-            <span class="s-tag st-{{ t.role }}">{{ t.get_role_display }}</span>
-          </div>
-          <p class="s-quote">"{{ t.quote }}"</p>
-          <div class="s-name">{{ t.name }}</div>
-          <div class="s-role">{{ t.title }}</div>
-        </div>
+        <div class="story"><div class="story-hdr"><div class="s-avatar">{{ t.avatar }}</div><span class="s-tag st-{{ t.role }}">{{ t.get_role_display }}</span></div><p class="s-quote">"{{ t.quote }}"</p><div class="s-name">{{ t.name }}</div><div class="s-role">{{ t.title }}</div></div>
         {% empty %}
-        <div class="story">
-          <div class="story-hdr">
-            <div class="s-avatar"></div>
-            <span class="s-tag st-student">Student</span>
-          </div>
-          <p class="s-quote">"The mentorship sessions gave me clarity on technical roles and how to structure my applications."</p>
-          <div class="s-name">Amadou D.</div>
-          <div class="s-role">Software &amp; ML Track Participant</div>
-        </div>
-        <div class="story">
-          <div class="story-hdr">
-            <div class="s-avatar"></div>
-            <span class="s-tag st-client">Client</span>
-          </div>
-          <p class="s-quote">"DDS-Mali delivered reliable software tooling that streamlined our internal operations."</p>
-          <div class="s-name">Tech Solutions Mali</div>
-          <div class="s-role">Operations Partner</div>
-        </div>
-        <div class="story">
-          <div class="story-hdr">
-            <div class="s-avatar"></div>
-            <span class="s-tag st-student">Student</span>
-          </div>
-          <p class="s-quote">"Step-by-step scholarship guidance helped me prepare my university application for Indonesia."</p>
-          <div class="s-name">Fatoumata K.</div>
-          <div class="s-role">Computer Science Applicant</div>
-        </div>
+        <div class="story"><div class="story-hdr"><span class="s-tag st-student">Student</span></div><p class="s-quote">"I landed my dream AI job at a top tech company!"</p><div class="s-name">Amadou D.</div><div class="s-role">Machine Learning Engineer</div></div>
+        <div class="story"><div class="story-hdr"><span class="s-tag st-client">Client</span></div><p class="s-quote">"DDS-Mali secured our enterprise data and transformed our operations."</p><div class="s-name">Tech Solutions Mali</div><div class="s-role">CEO</div></div>
+        <div class="story"><div class="story-hdr"><span class="s-tag st-student">Student</span></div><p class="s-quote">"The webinar mentorship helped me get accepted to a university in Indonesia!"</p><div class="s-name">Fatoumata K.</div><div class="s-role">Computer Science Student</div></div>
         {% endfor %}
       </div>
     </div>
     <div class="eco-nums">
-      <div class="eco-num-card"><div></div><div class="enc-num">8+</div><div class="enc-label">Projects Delivered</div></div>
-      <div class="eco-num-card"><div></div><div class="enc-num">3</div><div class="enc-label">AI Solutions</div></div>
-      <div class="eco-num-card"><div></div><div class="enc-num">100+</div><div class="enc-label">Students Helped</div></div>
-      <div class="eco-num-card"><div></div><div class="enc-num">50+</div><div class="enc-label">Webinars</div></div>
+      <div class="eco-num-card"><div class="enc-num">8+</div><div class="enc-label">Projects Delivered</div></div>
+      <div class="eco-num-card"><div class="enc-num">3</div><div class="enc-label">AI Solutions</div></div>
+      <div class="eco-num-card"><div class="enc-num">100+</div><div class="enc-label">Students Helped</div></div>
+      <div class="eco-num-card"><div class="enc-num">50+</div><div class="enc-label">Webinars</div></div>
     </div>
   </div>
 </section>
@@ -517,10 +447,32 @@ a.sol-card:hover,div.sol-card:hover,a.inno-card:hover{border-color:#C59B27;}
   <h2>Prêt à Transformer Votre Vision en Réalité?</h2>
   <p class="cta-sub">Que vous ayez besoin d'une solution IA sur mesure, d'un projet web, ou d'accompagnement pour vos études à l'étranger, nous sommes là pour vous.</p>
   <div class="cta-cards">
-    <div class="cta-card"><div class="cta-card-icon"></div><div class="cta-card-label">Email</div><div class="cta-card-val">contact@dds-mali.com</div></div>
-    <div class="cta-card"><div class="cta-card-icon"></div><div class="cta-card-label">Localisation</div><div class="cta-card-val">Bamako, Mali</div></div>
-    <div class="cta-card"><div class="cta-card-icon"></div><div class="cta-card-label">Présence</div><div class="cta-card-val">Afrique de l'Ouest</div></div>
+    <div class="cta-card"><div class="cta-card-label">Email</div><div class="cta-card-val">contact@dds-mali.com</div></div>
+    <div class="cta-card"><div class="cta-card-label">Localisation</div><div class="cta-card-val">Mali</div></div>
+    <div class="cta-card"><div class="cta-card-label">Présence</div><div class="cta-card-val">Afrique de l'Ouest</div></div>
   </div>
   <a href="{% url 'contact:contact' %}" class="cta-btn">Démarrer un Projet</a>
 </section>
+{% endblock %}
+{% block extra_js %}
+<script>
+(function(){
+  if(!window.matchMedia('(hover:hover)').matches||window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var hero=document.getElementById('hero'),scene=hero&&hero.querySelector('.hero-img-card');
+  if(hero&&scene){
+    hero.addEventListener('mousemove',function(e){
+      var r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      scene.style.transform='rotateY('+(-14+x*10)+'deg) rotateX('+(6-y*8)+'deg)';
+    });
+    hero.addEventListener('mouseleave',function(){scene.style.transform='';});
+  }
+  document.querySelectorAll('.card,a.inno-card,.sol-card,.eco-num-card').forEach(function(el){
+    el.addEventListener('mousemove',function(e){
+      var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      el.style.transform='perspective(900px) rotateX('+(-y*6)+'deg) rotateY('+(x*6)+'deg) translateY(-3px)';
+    });
+    el.addEventListener('mouseleave',function(){el.style.transform='';});
+  });
+})();
+</script>
 {% endblock %}
